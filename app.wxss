@@ -1,0 +1,171 @@
+/* 国潮手绘风 · 全局配色：暖橙 + 花生金 + 墨绿 + 米白 */
+/* 全局主题变量：换肤只需改这里一处，所有页面自动生效 */
+page {
+    /* 背景 */
+    --color-bg: #FBF5EC;
+    --color-card: #FFFFFF;
+    --color-cream: #FFF8EE;
+    /* 文字 */
+    --color-text: #2E2A26;
+    --color-text-secondary: #6B6155;
+    --color-text-muted: #9A8C7A;
+    --color-text-faint: #C9BBA8;
+    --color-placeholder: #B4A795;
+    --color-text-brown: #8C6D3F;
+    /* 品牌 */
+    --color-brand: #8C2F21;
+    --color-accent: #C8412E;
+    --color-gold: #F5D9A8;
+    --color-gold-light: #F0C9A0;
+    /* 边框与分割 */
+    --color-border: #EDE0CC;
+    --color-border-soft: #F5EDE1;
+    --color-divider: #F0E6D8;
+    --color-border-gold: #E3C9A8;
+    /* 语义背景 */
+    --color-peach: #FBEAD9;
+    --color-green: #2E7D5B;
+    --color-green-soft: #E3F1E9;
+    --color-green-bg: #E9F3EC;
+    --color-red-soft: #FBE3E0;
+    --color-red-soft-2: #FBE9E6;
+    --color-yellow-soft: #FDF3E3;
+    --color-yellow-border: #F0DDBE;
+
+    min-height: 100%;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+
+button {
+    border-radius: 12rpx;
+}
+
+/* 通用容器 */
+.page {
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: 32rpx 28rpx 48rpx;
+}
+
+.card {
+    box-sizing: border-box;
+    background: var(--color-card);
+    border: 2rpx solid var(--color-border);
+    border-radius: 24rpx;
+    padding: 32rpx;
+    box-shadow: 0 6rpx 24rpx rgba(140, 47, 33, 0.05);
+}
+
+/*  section 标题 */
+.section-title {
+    display: flex;
+    align-items: center;
+    font-size: 34rpx;
+    font-weight: 600;
+    color: var(--color-text);
+    margin: 36rpx 0 20rpx;
+}
+
+.section-title::before {
+    content: '';
+    display: inline-block;
+    width: 8rpx;
+    height: 34rpx;
+    background: var(--color-accent);
+    border-radius: 4rpx;
+    margin-right: 16rpx;
+}
+
+.section-sub {
+    font-size: 24rpx;
+    color: var(--color-text-muted);
+    margin-top: -12rpx;
+    margin-bottom: 20rpx;
+}
+
+/* 主按钮 */
+.btn-primary {
+    background: var(--color-brand);
+    color: var(--color-card);
+    font-size: 28rpx;
+    font-weight: 500;
+    border: none;
+    border-radius: 44rpx;
+    padding: 18rpx 0;
+}
+
+.btn-primary::after {
+    border: none;
+}
+
+.btn-ghost {
+    background: var(--color-cream);
+    color: var(--color-brand);
+    font-size: 26rpx;
+    border: 2rpx solid var(--color-border-gold);
+    border-radius: 44rpx;
+    padding: 14rpx 0;
+}
+
+.btn-ghost::after {
+    border: none;
+}
+
+/* 标签 */
+.tag {
+    display: inline-block;
+    padding: 6rpx 18rpx;
+    border-radius: 24rpx;
+    font-size: 22rpx;
+    line-height: 1.4;
+    background: var(--color-peach);
+    color: #9C5A2D;
+    margin-right: 12rpx;
+    margin-bottom: 8rpx;
+}
+
+.tag-green {
+    background: var(--color-green-soft);
+    color: var(--color-green);
+}
+
+.tag-red {
+    background: var(--color-red-soft);
+    color: var(--color-accent);
+}
+
+/* 空态 / 加载态 */
+.state-box {
+    padding: 80rpx 32rpx;
+    text-align: center;
+}
+
+.state-icon {
+    font-size: 72rpx;
+    display: block;
+    margin-bottom: 20rpx;
+}
+
+.state-title {
+    display: block;
+    font-size: 32rpx;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.state-desc {
+    display: block;
+    font-size: 26rpx;
+    color: var(--color-text-muted);
+    margin-top: 12rpx;
+    line-height: 1.6;
+}
+
+/* 分割线 */
+.divider {
+    height: 2rpx;
+    background: var(--color-divider);
+    margin: 24rpx 0;
+}

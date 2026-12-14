@@ -1,0 +1,65 @@
+<view class="page">
+    <view class="science-header">
+        <view class="sh-text">
+            <view class="sh-title">品质科普</view>
+            <view class="sh-sub">看懂检验报告，把质量这回事说明白</view>
+        </view>
+        <image class="header-mascot" src="/images/mascot-science.png" mode="widthFix" />
+    </view>
+
+    <view class="notice-card">
+        <view class="notice-icon">!</view>
+        <view class="notice-text">{{meta.disclaimer}}</view>
+    </view>
+    <view class="meta-line">版本 v{{meta.version}} · 更新于 {{meta.updatedText}}</view>
+
+    <view class="article-list">
+        <view class="article-card" wx:for="{{articles}}" wx:key="id">
+            <view class="ac-head" data-id="{{item.id}}" bindtap="toggleArticle">
+                <view class="ac-icon" style="background:{{item.color}}">{{index + 1}}</view>
+                <view class="ac-main">
+                    <view class="ac-category">{{item.category}} · {{item.readTime}}</view>
+                    <view class="ac-title">{{item.title}}</view>
+                </view>
+                <view class="ac-arrow {{item.expanded ? 'up' : ''}}">›</view>
+            </view>
+
+            <view class="ac-body" wx:if="{{item.expanded}}">
+                <view class="ac-meta">
+                    <text class="ac-status {{item.statusClass}}">{{item.statusText}}</text>
+                    <text class="ac-updated">更新于 {{item.updatedText}}</text>
+                </view>
+                <view class="ac-intro">{{item.intro}}</view>
+                <view class="ac-points">
+                    <view class="point" wx:for="{{item.points}}" wx:for-item="pt" wx:key="pt">
+                        <text class="point-dot" style="background:{{item.color}}"></text>
+                        <text class="point-text">{{pt}}</text>
+                    </view>
+                </view>
+                <view class="ac-tip">提示：{{item.tip}}</view>
+
+                <!-- 科普 → 油坊：关联的真实油坊，点进详情核对 -->
+                <view class="ac-linked" wx:if="{{item.linkedList.length > 0}}">
+                    <view class="lk-title">名录中的实际案例</view>
+                    <view class="lk-item" wx:for="{{item.linkedList}}" wx:for-item="lk" wx:key="id" data-id="{{lk.id}}" bindtap="goDetail">
+                        <view class="lk-avatar" style="background:{{lk.color}}">{{lk.id}}</view>
+                        <view class="lk-info">
+                            <view class="lk-name">{{lk.name}}</view>
+                            <view class="lk-quality">{{lk.quality}}</view>
+                        </view>
+                        <view class="lk-arrow">›</view>
+                    </view>
+                </view>
+
+                <!-- 科普 → 台账：看完知识直接去用 -->
+                <button class="ac-cta" wx:if="{{item.cta}}" data-path="{{item.cta.path}}" bindtap="goCta">
+                    {{item.cta.text}} ›
+                </button>
+
+                <button class="ac-share" open-type="share">分享这篇给同事 ›</button>
+            </view>
+        </view>
+    </view>
+
+    <view class="footer">花智宝 · 让知识有据可查</view>
+</view>

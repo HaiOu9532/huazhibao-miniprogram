@@ -1,0 +1,150 @@
+.page { background: var(--color-bg); }
+
+.profile-card {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    padding: 36rpx 32rpx;
+    background: var(--color-brand);
+    border-radius: 28rpx;
+}
+
+.profile-mascot {
+    width: 120rpx;
+    height: 120rpx;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+    margin-right: 24rpx;
+}
+
+.profile-mascot-img {
+    width: 116rpx;
+    height: 116rpx;
+}
+
+.profile-info { flex: 1; }
+
+.profile-name {
+    font-size: 38rpx;
+    font-weight: 700;
+    color: var(--color-cream);
+}
+
+.profile-desc {
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    color: var(--color-gold-light);
+}
+
+.stat-row {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    margin-top: -16rpx;
+    padding: 26rpx 16rpx;
+    background: var(--color-card);
+    border: 2rpx solid var(--color-border);
+    border-radius: 24rpx;
+    position: relative;
+    z-index: 2;
+}
+
+.stat-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-num {
+    font-size: 38rpx;
+    font-weight: 700;
+    color: var(--color-brand);
+    line-height: 1.1;
+}
+
+.stat-label {
+    margin-top: 8rpx;
+    font-size: 20rpx;
+    color: var(--color-text-muted);
+}
+
+.stat-sep {
+    width: 2rpx;
+    height: 44rpx;
+    background: var(--color-divider);
+}
+
+.menu-group { margin-top: 36rpx; }
+
+.group-title {
+    font-size: 26rpx;
+    color: var(--color-text-muted);
+    margin: 0 8rpx 14rpx;
+}
+
+.menu-card {
+    background: var(--color-card);
+    border: 2rpx solid var(--color-border);
+    border-radius: 22rpx;
+    overflow: hidden;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 30rpx 32rpx;
+    border-bottom: 2rpx solid var(--color-border-soft);
+}
+
+.menu-item:last-child { border-bottom: none; }
+
+.menu-text {
+    flex: 1;
+    font-size: 30rpx;
+    color: var(--color-text);
+}
+
+.menu-arrow {
+    font-size: 44rpx;
+    color: var(--color-text-faint);
+    line-height: 1;
+}
+
+.about-project {
+    margin-top: 36rpx;
+    padding: 28rpx;
+    background: var(--color-card);
+    border: 2rpx solid var(--color-border);
+    border-radius: 22rpx;
+}
+
+.ap-title {
+    font-size: 30rpx;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 14rpx;
+}
+
+.ap-text {
+    font-size: 24rpx;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
+}
+
+.ap-meta {
+    margin-top: 18rpx;
+    font-size: 22rpx;
+    color: var(--color-text-faint);
+}
+
+.footer {
+    text-align: center;
+    font-size: 22rpx;
+    color: var(--color-text-faint);
+    margin-top: 48rpx;
+}

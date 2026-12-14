@@ -1,0 +1,109 @@
+<view class="page">
+    <view class="list-header">
+        <view class="lh-text">
+            <view class="list-title">本地油坊名录</view>
+            <view class="list-sub">{{total}} 家候选主体 · 覆盖 6 个镇街 · 数据已脱敏</view>
+        </view>
+        <image class="header-mascot" src="/images/mascot-wink.png" mode="widthFix" />
+    </view>
+
+    <!-- 搜索框 -->
+    <view class="search-wrap">
+        <view class="search-bar">
+            <view class="search-icon">⌕</view>
+            <input class="search-input" placeholder="搜索油坊名称或镇街" value="{{keyword}}"
+                bindinput="onKeywordInput" bindfocus="onFocus" bindblur="onBlur"
+                bindconfirm="onSearchConfirm" confirm-type="search" />
+            <view class="search-clear" wx:if="{{keyword}}" bindtap="clearKeyword">×</view>
+        </view>
+
+        <!-- 搜索历史：聚焦时展示，点击词条可筛选或直达详情 -->
+        <view class="history-panel" wx:if="{{showHistory && historyList.length > 0}}">
+            <view class="hp-head">
+                <text class="hp-title">搜索历史</text>
+                <text class="hp-clear" catchtap="onHistoryClear">清空</text>
+            </view>
+            <view class="hp-list">
+                <view class="hp-item" wx:for="{{historyList}}" wx:key="item"
+                    data-kw="{{item}}" bindtap="onHistoryTap">
+                    <text class="hp-icon">⌕</text>
+                    <text class="hp-kw">{{item}}</text>
+                    <text class="hp-remove" data-kw="{{item}}" catchtap="onHistoryRemove">×</text>
+                </view>
+            </view>
+        </view>
+    </view>
+
+    <!-- 地图入口：搜索框下方通栏 -->
+    <view class="map-entry" bindtap="goMap" hover-class="map-entry-hover">
+        <image class="me-icon" src="/images/tab-map-on.png" />
+        <view class="me-text">
+            <text class="me-title">地图视图</text>
+            <text class="me-desc">查看{{total}}家油坊分布</text>
+        </view>
+        <view class="me-arrow">›</view>
+    </view>
+
+    <!-- 工具栏：数量 + 排序 -->
+    <view class="toolbar">
+        <view class="tb-count">共 <text class="tb-num">{{list.length}}</text> 家</view>
+        <view class="tb-actions">
+            <view class="tb-btn {{favOnly ? 'active' : ''}}" bindtap="onFavOnlyTap" hover-class="tb-btn-hover">
+                <view class="tb-fav-icon {{favOnly ? 'on' : ''}}">{{favOnly ? '♥' : '♡'}}</view>
+                <text>只看收藏</text>
+            </view>
+            <view class="tb-btn sort" bindtap="onSortTap" hover-class="tb-btn-hover">
+                <view class="tb-sort-icon">{{sortBy === 'distance' ? '↑' : '★'}}</view>
+                <text>{{sortBy === 'distance' ? '按距离' : '按等级'}}</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 列表 -->
+    <view class="factory-list" wx:if="{{viewState === 'ready'}}">
+        <view class="factory-card" wx:for="{{list}}" wx:key="id" data-id="{{item.id}}" bindtap="goDetail" hover-class="factory-card-hover">
+            <!-- 主信息 -->
+            <view class="fc-top">
+                <view class="fc-avatar" style="background:{{item.color}}">{{item.id}}</view>
+                <view class="fc-main">
+                    <view class="fc-name-row">
+                        <text class="fc-name">{{item.name}}</text>
+                        <text class="fc-level level-{{item.level}}">{{item.level}}</text>
+                    </view>
+                    <view class="fc-meta">{{item.town}} · {{item.distance}}km · {{item.type}}</view>
+                </view>
+                <view class="fc-fav {{item.favorited ? 'on' : ''}}" data-id="{{item.id}}" catchtap="onFavTap" hover-class="fc-fav-hover">{{item.favorited ? '♥' : '♡'}}</view>
+            </view>
+
+            <!-- 标签 -->
+            <view class="fc-tags" wx:if="{{item.tags.length}}">
+                <text class="tag tag-green" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="tag">{{tag}}</text>
+            </view>
+
+            <!-- 抽检结论 / 资料状态 -->
+            <view class="fc-quality">
+                <text class="fq-mark">✓</text>
+                <text class="fq-text">{{item.quality}}</text>
+            </view>
+
+            <!-- 底部：时长 + 明确的详情按钮 -->
+            <view class="fc-bottom">
+                <view class="fc-duration">
+                    <text class="fd-icon">◷</text>
+                    <text>建议走访 {{item.duration}} 分钟</text>
+                </view>
+                <view class="fc-more">查看详情 <text class="fm-arrow">›</text></view>
+            </view>
+        </view>
+    </view>
+
+    <view class="state-box" wx:elif="{{viewState === 'empty'}}">
+        <text class="state-icon">○</text>
+        <text class="state-title">没有匹配的油坊</text>
+        <text class="state-desc">换个关键词或镇街试试</text>
+    </view>
+
+    <view class="disclaimer">
+        名录来自公开渠道与校企合作调研，仅供调研参考。号码未实际拨打，联系方式已脱敏，不代表商业推荐。
+    </view>
+</view>

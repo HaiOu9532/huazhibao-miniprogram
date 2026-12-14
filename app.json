@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/factories/factories",
+    "pages/map/map",
+    "pages/factory-detail/factory-detail",
+    "pages/ledger/ledger",
+    "pages/science/science",
+    "pages/mine/mine",
+    "pages/my-records/my-records"
+  ],
+  "window": {
+    "navigationBarTitleText": "花智宝 · 肇庆花生油",
+    "navigationBarBackgroundColor": "#8C2F21",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FBF5EC",
+    "backgroundTextStyle": "light",
+    "enablePullDownRefresh": false
+  },
+  "tabBar": {
+    "color": "#9A8C7A",
+    "selectedColor": "#8C2F21",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页", "iconPath": "images/tab-home.png", "selectedIconPath": "images/tab-home-on.png" },
+      { "pagePath": "pages/factories/factories", "text": "油坊", "iconPath": "images/tab-map.png", "selectedIconPath": "images/tab-map-on.png" },
+      { "pagePath": "pages/ledger/ledger", "text": "台账", "iconPath": "images/tab-book.png", "selectedIconPath": "images/tab-book-on.png" },
+      { "pagePath": "pages/science/science", "text": "科普", "iconPath": "images/tab-book-open.png", "selectedIconPath": "images/tab-book-open-on.png" },
+      { "pagePath": "pages/mine/mine", "text": "我的", "iconPath": "images/tab-user.png", "selectedIconPath": "images/tab-user-on.png" }
+    ]
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "openLocation"
+  ],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

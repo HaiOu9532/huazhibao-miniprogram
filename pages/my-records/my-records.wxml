@@ -1,0 +1,65 @@
+<view class="page">
+    <view class="tabs">
+        <view class="tab {{tab === 'fav' ? 'active' : ''}}" data-tab="fav" bindtap="switchTab">
+            收藏的油坊 <text class="tab-count">{{favList.length}}</text>
+        </view>
+        <view class="tab {{tab === 'visit' ? 'active' : ''}}" data-tab="visit" bindtap="switchTab">
+            走访记录 <text class="tab-count">{{visitList.length}}</text>
+        </view>
+    </view>
+
+    <!-- 收藏列表 -->
+    <view class="rec-list" wx:if="{{tab === 'fav'}}">
+        <view class="rec-card" wx:for="{{favList}}" wx:key="id">
+            <view class="rec-main" data-id="{{item.id}}" bindtap="goDetail">
+                <view class="rec-avatar" style="background:{{item.color}}">{{item.id}}</view>
+                <view class="rec-info">
+                    <view class="rec-name">{{item.name}}</view>
+                    <view class="rec-meta">{{item.town}} · {{item.distance}}km · {{item.type}}</view>
+                    <view class="rec-quality">{{item.quality}}</view>
+                </view>
+                <view class="rec-arrow">›</view>
+            </view>
+            <view class="rec-foot">
+                <text class="rec-tag">{{item.level}} 级</text>
+                <text class="rec-remove" data-id="{{item.id}}" bindtap="removeFav">取消收藏</text>
+            </view>
+        </view>
+
+        <view class="state-box" wx:if="{{favList.length === 0}}">
+            <text class="state-icon">♡</text>
+            <text class="state-title">还没有收藏的油坊</text>
+            <text class="state-desc">在油坊名录点右上角爱心即可收藏</text>
+            <button class="btn-ghost state-btn" bindtap="goFactories">去油坊名录</button>
+        </view>
+    </view>
+
+    <!-- 走访列表 -->
+    <view class="rec-list" wx:else>
+        <view class="rec-card" wx:for="{{visitList}}" wx:key="id">
+            <view class="rec-main" data-id="{{item.factoryId}}" bindtap="goDetail">
+                <view class="rec-avatar" style="background:{{item.color}}">{{item.factoryId}}</view>
+                <view class="rec-info">
+                    <view class="rec-name">{{item.name}}</view>
+                    <view class="rec-time">{{item.timeText}}</view>
+                    <view class="rec-note" wx:if="{{item.note}}">{{item.note}}</view>
+                    <view class="rec-note muted" wx:else>未填写访谈要点</view>
+                </view>
+                <view class="rec-arrow">›</view>
+            </view>
+            <view class="rec-foot">
+                <text class="rec-tag">走访记录</text>
+                <text class="rec-remove" data-id="{{item.id}}" bindtap="removeVisit">删除</text>
+            </view>
+        </view>
+
+        <view class="state-box" wx:if="{{visitList.length === 0}}">
+            <text class="state-icon">🕐</text>
+            <text class="state-title">还没有走访记录</text>
+            <text class="state-desc">在油坊详情页点「记录走访」即可添加</text>
+            <button class="btn-ghost state-btn" bindtap="goFactories">去油坊名录</button>
+        </view>
+    </view>
+
+    <view class="disclaimer">记录仅保存在本机。更换设备或清空数据前，请先在「台账」页导出备份。</view>
+</view>

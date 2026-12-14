@@ -1,0 +1,83 @@
+<view class="page map-page">
+    <view class="map-head">
+        <view class="mh-title">油坊分布图</view>
+        <view class="mh-sub">{{total}} 家候选主体 · 按高要区 6 个镇街聚合展示</view>
+    </view>
+
+    <scroll-view class="town-scroll" scroll-x>
+        <view class="town-chips">
+            <view class="town-chip {{activeTown === item.town ? 'active' : ''}}"
+                wx:for="{{townList}}" wx:key="town"
+                data-town="{{item.town}}" bindtap="onTownTap">
+                {{item.town}} {{item.count}}
+            </view>
+        </view>
+    </scroll-view>
+
+    <view class="mode-switch">
+        <view class="mode-btn {{mode === 'diagram' ? 'active' : ''}}" data-mode="diagram" bindtap="switchMode">分布示意图</view>
+        <view class="mode-btn {{mode === 'map' ? 'active' : ''}}" data-mode="map" bindtap="switchMode">腾讯地图</view>
+    </view>
+
+    <!-- 分布示意图：镇街中心相对位置，无底图，预览与真机均可见 -->
+    <view class="map-wrap diagram-wrap" wx:if="{{mode === 'diagram'}}">
+        <view class="diagram-grid"></view>
+        <view class="diagram-axis-x">西 · 东 →</view>
+        <view class="diagram-point {{selected && selected.id === item.id ? 'active' : ''}}"
+            wx:for="{{points}}" wx:key="id"
+            style="left:{{item.x}}%;top:{{item.y}}%"
+            data-index="{{item.index}}" bindtap="onPointTap">
+            <view class="dp-dot" style="background:{{item.color}}">{{item.count}}</view>
+            <view class="dp-label">{{item.name}}</view>
+        </view>
+        <view class="map-hint">点镇街查看候选主体 · 非企业精确位置</view>
+        <view class="diagram-footnote">镇街中心示意，仅反映区域相对方位，不可用于导航到场</view>
+    </view>
+
+    <!-- 原生腾讯地图：镇街聚合点位，真机可用 -->
+    <view class="map-wrap" wx:else>
+        <map class="map-view"
+            latitude="{{centerLat}}" longitude="{{centerLng}}"
+            scale="{{scale}}"
+            markers="{{markers}}"
+            include-points="{{includePoints}}"
+            bindmarkertap="onMarkerTap"></map>
+        <view class="map-hint">点镇街标记查看主体 · 双指缩放</view>
+    </view>
+
+    <!-- 镇街聚合卡：列出该镇街候选主体，再进入详情 -->
+    <view class="detail-card" wx:if="{{selected}}">
+        <view class="dc-top">
+            <view class="dc-avatar" style="background:{{selected.color}}">{{selected.count}}</view>
+            <view class="dc-main">
+                <view class="dc-name">{{selected.name}}</view>
+                <view class="dc-full">该镇街 {{selected.count}} 家候选主体 · 区域中心示意</view>
+            </view>
+            <view class="dc-close" bindtap="closeCard">×</view>
+        </view>
+        <view class="town-list">
+            <view class="tl-item" wx:for="{{selected.list}}" wx:key="id"
+                data-id="{{item.id}}" bindtap="goDetail">
+                <view class="tl-avatar" style="background:{{item.color}}">{{item.id}}</view>
+                <view class="tl-main">
+                    <view class="tl-name">{{item.name}} <text class="tl-level">{{item.level}} 级</text></view>
+                    <view class="tl-meta">{{item.type}} · 约 {{item.distance}}km · {{item.quality}}</view>
+                </view>
+                <view class="tl-arrow">›</view>
+            </view>
+        </view>
+        <view class="dc-actions">
+            <button class="btn-ghost dc-btn" bindtap="navigateHere">查看区域</button>
+            <button class="btn-primary dc-btn" bindtap="goList">返回名录</button>
+        </view>
+    </view>
+
+    <view class="empty-card" wx:else>
+        <text class="ec-icon">◎</text>
+        <text class="ec-text">点击镇街点位，查看该区域候选主体列表</text>
+    </view>
+
+    <view class="disclaimer">
+        公开仓库版仅展示镇街级区域分布；坐标为镇街几何中心代表点，非企业实际经营位置，不可用于导航到场。联系方式与到场指引已脱敏。
+    </view>
+</view>

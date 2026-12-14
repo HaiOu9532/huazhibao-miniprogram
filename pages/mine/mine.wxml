@@ -1,0 +1,50 @@
+<view class="page">
+    <!-- 个人卡片 -->
+    <view class="profile-card">
+        <view class="profile-mascot">
+            <image class="profile-mascot-img" src="/images/mascot.png" mode="aspectFit"></image>
+        </view>
+        <view class="profile-info">
+            <view class="profile-name">花智宝用户</view>
+            <view class="profile-desc">肇庆花生油产业调研同行者</view>
+        </view>
+    </view>
+
+    <!-- 数据统计 -->
+    <view class="stat-row">
+        <view class="stat-item">
+            <text class="stat-num">{{favCount}}</text>
+            <text class="stat-label">收藏</text>
+        </view>
+        <view class="stat-sep"></view>
+        <view class="stat-item">
+            <text class="stat-num">{{batchCount}}</text>
+            <text class="stat-label">台账</text>
+        </view>
+        <view class="stat-sep"></view>
+        <view class="stat-item">
+            <text class="stat-num">{{visitCount}}</text>
+            <text class="stat-label">走访</text>
+        </view>
+    </view>
+
+    <!-- 菜单 -->
+    <view class="menu-group" wx:for="{{menuGroups}}" wx:key="key">
+        <view class="group-title">{{item.title}}</view>
+        <view class="menu-card">
+            <view class="menu-item" wx:for="{{item.items}}" wx:for-item="mi" wx:key="key" data-key="{{mi.key}}" data-path="{{mi.path}}" bindtap="handleMenuTap">
+                <text class="menu-text">{{mi.text}}</text>
+                <text class="menu-arrow">›</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 项目说明 -->
+    <view class="about-project">
+        <view class="ap-title">关于花智宝小程序</view>
+        <view class="ap-text">本小程序为花生油产业智能化升级校企合作项目的轻量原型，展示肇庆高要区本地油坊调研名录、品质科普与台账助手功能。数据来自公开渠道与合作调研，已脱敏处理，所有本地记录仅保存在你的设备上。</view>
+        <view class="ap-meta">v1.0.0 · 本地存储版</view>
+    </view>
+
+    <view class="footer">花智宝 · 让每一滴油都有据可查</view>
+</view>

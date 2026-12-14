@@ -1,0 +1,302 @@
+.page { background: var(--color-bg); }
+
+.science-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12rpx;
+    padding: 12rpx 4rpx 24rpx;
+}
+
+.sh-text { flex: 1; min-width: 0; }
+
+/* 右上角花生 IP 装饰：独立占位，不遮挡标题与副标题 */
+.header-mascot {
+    flex-shrink: 0;
+    width: 120rpx;
+    height: 120rpx;
+}
+
+.sh-title {
+    font-size: 44rpx;
+    font-weight: 700;
+    color: var(--color-text);
+    white-space: nowrap;
+}
+
+.sh-sub {
+    margin-top: 10rpx;
+    font-size: 24rpx;
+    color: var(--color-text-muted);
+}
+
+.notice-card {
+    display: flex;
+    align-items: flex-start;
+    padding: 22rpx;
+    background: var(--color-yellow-soft);
+    border: 2rpx solid var(--color-yellow-border);
+    border-radius: 18rpx;
+}
+
+.notice-icon {
+    width: 36rpx;
+    height: 36rpx;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-card);
+    font-size: 24rpx;
+    font-weight: 600;
+    margin-right: 14rpx;
+}
+
+.notice-text {
+    flex: 1;
+    font-size: 23rpx;
+    color: var(--color-text-brown);
+    line-height: 1.6;
+}
+
+.meta-line {
+    margin-top: 12rpx;
+    padding: 0 4rpx;
+    font-size: 21rpx;
+    color: var(--color-text-faint);
+}
+
+.article-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18rpx;
+    margin-top: 24rpx;
+}
+
+.ac-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 24rpx;
+}
+
+.ac-status {
+    font-size: 21rpx;
+    padding: 6rpx 16rpx;
+    border-radius: 12rpx;
+}
+
+.ac-status.verified {
+    color: var(--color-green);
+    background: var(--color-green-soft);
+}
+
+.ac-status.pending {
+    color: var(--color-text-brown);
+    background: var(--color-yellow-soft);
+}
+
+.ac-updated {
+    font-size: 20rpx;
+    color: var(--color-text-faint);
+}
+
+.article-card {
+    background: var(--color-card);
+    border: 2rpx solid var(--color-border);
+    border-radius: 22rpx;
+    overflow: hidden;
+}
+
+.ac-head {
+    display: flex;
+    align-items: center;
+    padding: 28rpx;
+}
+
+.ac-icon {
+    width: 68rpx;
+    height: 68rpx;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18rpx;
+    color: var(--color-card);
+    font-size: 32rpx;
+    font-weight: 700;
+    margin-right: 20rpx;
+}
+
+.ac-main { flex: 1; min-width: 0; }
+
+.ac-category {
+    font-size: 22rpx;
+    color: var(--color-text-muted);
+}
+
+.ac-title {
+    margin-top: 8rpx;
+    font-size: 30rpx;
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: 1.4;
+}
+
+.ac-arrow {
+    font-size: 44rpx;
+    color: var(--color-text-faint);
+    line-height: 1;
+    transition: transform 0.2s;
+}
+
+.ac-arrow.up { transform: rotate(90deg); }
+
+.ac-body {
+    padding: 0 28rpx 28rpx;
+    border-top: 2rpx solid var(--color-border-soft);
+}
+
+.ac-intro {
+    margin-top: 24rpx;
+    font-size: 26rpx;
+    color: var(--color-text-secondary);
+    line-height: 1.7;
+}
+
+.ac-points { margin-top: 20rpx; }
+
+.point {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 16rpx;
+}
+
+.point-dot {
+    width: 12rpx;
+    height: 12rpx;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 12rpx;
+    margin-right: 14rpx;
+}
+
+.point-text {
+    flex: 1;
+    font-size: 26rpx;
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.ac-tip {
+    margin-top: 20rpx;
+    padding: 18rpx;
+    font-size: 24rpx;
+    color: var(--color-text-brown);
+    background: var(--color-yellow-soft);
+    border-radius: 14rpx;
+    line-height: 1.6;
+}
+
+/* 科普 → 油坊：关联案例 */
+.ac-linked {
+    margin-top: 24rpx;
+    padding-top: 20rpx;
+    border-top: 2rpx solid var(--color-border-soft);
+}
+
+.lk-title {
+    font-size: 24rpx;
+    font-weight: 600;
+    color: var(--color-text-brown);
+    margin-bottom: 14rpx;
+}
+
+.lk-item {
+    display: flex;
+    align-items: center;
+    padding: 16rpx;
+    margin-bottom: 12rpx;
+    background: var(--color-bg);
+    border-radius: 14rpx;
+}
+
+.lk-item:last-child { margin-bottom: 0; }
+
+.lk-avatar {
+    width: 52rpx;
+    height: 52rpx;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12rpx;
+    color: var(--color-card);
+    font-size: 22rpx;
+    font-weight: 600;
+    margin-right: 16rpx;
+}
+
+.lk-info { flex: 1; min-width: 0; }
+
+.lk-name {
+    font-size: 26rpx;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.lk-quality {
+    margin-top: 6rpx;
+    font-size: 21rpx;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+.lk-arrow {
+    flex-shrink: 0;
+    font-size: 32rpx;
+    color: var(--color-text-faint);
+}
+
+/* 科普 → 台账：CTA */
+.ac-cta {
+    margin-top: 24rpx;
+    padding: 18rpx 0;
+    text-align: center;
+    font-size: 26rpx;
+    font-weight: 600;
+    color: var(--color-card);
+    background: var(--color-brand);
+    border-radius: 16rpx;
+}
+
+.ac-cta::after { border: none; }
+
+.ac-share {
+    margin-top: 16rpx;
+    padding: 14rpx 0;
+    text-align: center;
+    font-size: 24rpx;
+    color: var(--color-brand);
+    background: transparent;
+    border: 2rpx solid var(--color-border);
+    border-radius: 16rpx;
+}
+
+.ac-share::after { border: none; }
+
+.footer {
+    text-align: center;
+    font-size: 22rpx;
+    color: var(--color-text-faint);
+    margin-top: 48rpx;
+}
+
+/* ===== 小屏适配（窄屏收紧，避免表情挤占标题） ===== */
+@media (max-width: 700rpx) {
+    .sh-title { font-size: 40rpx; }
+    .sh-sub { font-size: 21rpx; }
+    .header-mascot { width: 92rpx; height: 92rpx; }
+}

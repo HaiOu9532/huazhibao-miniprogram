@@ -1,0 +1,88 @@
+<view class="page">
+    <!-- Hero：花智宝 IP 形象（3D 花生抠图） -->
+    <view class="hero">
+        <view class="hero-deco deco-1"></view>
+        <view class="hero-deco deco-2"></view>
+        <view class="hero-left">
+            <view class="eyebrow">肇庆 · 高要</view>
+            <view class="hero-title">
+                <text class="hero-title-line">粒粒花生</text>
+                <text class="hero-title-line accent">香飘肇庆</text>
+            </view>
+            <view class="hero-sub">花生油产业智能化升级校企合作项目</view>
+            <view class="hero-chips">
+                <text class="hero-chip">校企合作</text>
+                <text class="hero-chip">品质溯源</text>
+                <text class="hero-chip">轻量 AI</text>
+            </view>
+        </view>
+        <view class="hero-right">
+            <view class="mascot-wrap">
+                <image class="mascot-img" src="/images/mascot.png" mode="aspectFit"></image>
+            </view>
+            <view class="mascot-name">花智宝</view>
+        </view>
+    </view>
+
+    <!-- 数据概览 -->
+    <view class="stat-row">
+        <view class="stat-item">
+            <text class="stat-num">{{totalFactories}}</text>
+            <text class="stat-label">候选油坊</text>
+        </view>
+        <view class="stat-sep"></view>
+        <view class="stat-item">
+            <text class="stat-num">{{surveyTotal}}</text>
+            <text class="stat-label">调研名录</text>
+        </view>
+        <view class="stat-sep"></view>
+        <view class="stat-item">
+            <text class="stat-num">{{townCount}}</text>
+            <text class="stat-label">覆盖镇街</text>
+        </view>
+        <view class="stat-sep"></view>
+        <view class="stat-item">
+            <text class="stat-num">{{avgDistance}}</text>
+            <text class="stat-label">均距 km</text>
+        </view>
+    </view>
+    <view class="stat-caption">「{{surveyTotal}} 家调研名录」为公开渠道可检索总数，本版展示其中 {{totalFactories}} 家候选油坊。</view>
+
+    <!-- 快捷入口 -->
+    <view class="section-title">快捷入口</view>
+    <view class="quick-grid">
+        <view class="quick-item" wx:for="{{quickEntries}}" wx:key="id" data-path="{{item.path}}" bindtap="goTo">
+            <image class="quick-icon" src="{{item.icon}}" mode="aspectFit"></image>
+            <view class="quick-text">
+                <text class="quick-title">{{item.title}}</text>
+                <text class="quick-desc">{{item.desc}}</text>
+            </view>
+            <view class="quick-arrow">›</view>
+        </view>
+    </view>
+
+    <!-- 项目亮点 -->
+    <view class="section-title">项目亮点</view>
+    <view class="highlight-row">
+        <view class="highlight-card" wx:for="{{highlights}}" wx:key="id" style="border-top-color:{{item.color}}">
+            <view class="highlight-dot" style="background:{{item.color}}"></view>
+            <text class="highlight-title">{{item.title}}</text>
+            <text class="highlight-desc">{{item.desc}}</text>
+        </view>
+    </view>
+
+    <!-- 关于 -->
+    <view class="section-title">关于花智宝</view>
+    <view class="card about-card">
+        <view class="about-row">
+            <text class="about-key">我的收藏</text>
+            <text class="about-value">{{favCount}} 家油坊</text>
+        </view>
+        <view class="about-row">
+            <text class="about-key">我的台账</text>
+            <text class="about-value">{{batchCount}} 条记录</text>
+        </view>
+    </view>
+
+    <view class="footer">花智宝 · 让每一滴油都有据可查</view>
+</view>

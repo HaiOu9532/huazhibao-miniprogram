@@ -1,0 +1,110 @@
+<view class="page error-page" wx:if="{{loadError}}">
+    <view class="error-box">
+        <view class="error-icon">?</view>
+        <view class="error-title">没找到这家油坊</view>
+        <view class="error-desc">链接可能已失效，或该条目已从名录中移除。你可以返回名录重新查看。</view>
+        <button class="btn-primary error-btn" bindtap="goBackList">返回油坊名录</button>
+    </view>
+</view>
+
+<view class="page" wx:elif="{{factory}}">
+    <!-- 头部 -->
+    <view class="detail-hero" style="background:{{factory.color}}">
+        <view class="dh-avatar">{{factory.id}}</view>
+        <view class="dh-info">
+            <view class="dh-name">{{factory.name}}</view>
+            <view class="dh-full">{{factory.type}} · {{factory.town}}镇</view>
+            <view class="dh-tags">
+                <text class="dh-tag">{{factory.town}}</text>
+                <text class="dh-tag">{{factory.distance}}km</text>
+                <text class="dh-tag">{{factory.level}} 级</text>
+            </view>
+        </view>
+    </view>
+
+    <!-- 区域信息：镇街中心示意，非企业实际位置 -->
+    <view class="card map-card">
+        <view class="card-heading">📍 区域信息</view>
+        <view class="map-row">
+            <view class="map-label">所属镇街</view>
+            <view class="map-value">{{factory.town}}镇</view>
+        </view>
+        <view class="map-row">
+            <view class="map-label">相对距离</view>
+            <view class="map-value">约 {{factory.distance}}km</view>
+        </view>
+        <view class="map-note">公开版仅展示镇街级区域分布；坐标为镇街几何中心代表点，非企业实际经营位置，不可用于导航到场。联系方式与到场指引已脱敏。</view>
+        <button class="btn-primary map-btn" bindtap="openMap">查看镇街区域</button>
+    </view>
+
+    <!-- 走访信息 -->
+    <view class="card">
+        <view class="card-heading">🕐 走访安排</view>
+        <view class="info-row">
+            <text class="info-key">建议时段</text>
+            <text class="info-val">{{factory.bestTime}}</text>
+        </view>
+        <view class="info-row">
+            <text class="info-key">建议时长</text>
+            <text class="info-val">{{factory.duration}} 分钟</text>
+        </view>
+        <view class="info-row">
+            <text class="info-key">主体类型</text>
+            <text class="info-val">{{factory.type}}</text>
+        </view>
+    </view>
+
+    <!-- 我的走访记录（含访谈要点） -->
+    <view class="card">
+        <view class="card-heading">📝 我的走访记录</view>
+        <view wx:if="{{visits.length > 0}}">
+            <view class="visit-log" wx:for="{{visits}}" wx:key="id">
+                <view class="visit-log-main">
+                    <view class="visit-log-time">{{item.timeText}}</view>
+                    <view class="visit-log-note" wx:if="{{item.note}}">{{item.note}}</view>
+                    <view class="visit-log-none-inline" wx:else>未填写访谈要点</view>
+                </view>
+                <view class="visit-log-del" data-id="{{item.id}}" bindtap="removeVisit">删除</view>
+            </view>
+        </view>
+        <view class="visit-log-none" wx:else>还没有走访记录，点下方按钮记录第一次走访。</view>
+    </view>
+
+    <!-- 品质档案 -->
+    <view class="card">
+        <view class="card-heading">✓ 品质档案</view>
+        <view class="quality-box">{{factory.quality}}</view>
+        <view class="quality-note">以上为公开渠道可查证信息，仅作调研参考，不构成质量评级或商业背书。</view>
+    </view>
+
+    <!-- 调研重点 -->
+    <view class="card">
+        <view class="card-heading">🔍 调研重点任务</view>
+        <view class="focus-box">{{factory.focus}}</view>
+        <view class="tag-row">
+            <text class="tag tag-green" wx:for="{{factory.tags}}" wx:for-item="tag" wx:key="tag">{{tag}}</text>
+        </view>
+    </view>
+
+    <!-- 底部操作 -->
+    <view class="action-bar">
+        <button class="btn-ghost fav-btn" bindtap="onFavTap">{{favorited ? '♥ 已收藏' : '♡ 收藏'}}</button>
+        <button class="btn-primary visit-btn" bindtap="addVisit">记录走访（{{visitCount}}）</button>
+    </view>
+
+    <view class="disclaimer">该主体联系方式已按校企合作方案要求脱敏。如需约访，请通过项目组对接。</view>
+
+    <!-- 走访录入弹层 -->
+    <view class="modal-mask" wx:if="{{showVisitModal}}" bindtap="cancelVisit" catchtouchmove="noop">
+        <view class="modal-panel" catchtap="noop">
+            <view class="modal-title">记录走访 · {{factory.name}}</view>
+            <view class="modal-sub">填写现场访谈要点，便于后续整理台账</view>
+            <textarea class="modal-textarea" placeholder="例如：现场询问了出油率波动情况，老板反馈近期原料含水率偏高……" placeholder-class="modal-ph" maxlength="500" value="{{visitNote}}" bindinput="onVisitNoteInput" auto-height></textarea>
+            <view class="modal-count">{{visitNote.length}}/500</view>
+            <view class="modal-actions">
+                <button class="modal-btn ghost" bindtap="cancelVisit">取消</button>
+                <button class="modal-btn primary" bindtap="submitVisit">保存记录</button>
+            </view>
+        </view>
+    </view>
+</view>

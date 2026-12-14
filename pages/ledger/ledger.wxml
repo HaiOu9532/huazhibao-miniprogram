@@ -1,0 +1,164 @@
+<view class="page">
+    <view class="ledger-header">
+        <view class="lh-text">
+            <view class="lh-title">台账助手</view>
+            <view class="lh-sub">把「哪天进的花生、加工了哪批油」记清楚</view>
+        </view>
+        <image class="header-mascot" src="/images/mascot-ledger.png" mode="widthFix" />
+    </view>
+
+    <!-- 统计条 -->
+    <view class="stat-row">
+        <view class="stat-item">
+            <text class="stat-num">{{stats.total}}</text>
+            <text class="stat-label">全部记录</text>
+        </view>
+        <view class="stat-sep"></view>
+        <view class="stat-item">
+            <text class="stat-num warn">{{stats.pending}}</text>
+            <text class="stat-label">待核对</text>
+        </view>
+        <view class="stat-sep"></view>
+        <view class="stat-item">
+            <text class="stat-num ok">{{stats.done}}</text>
+            <text class="stat-label">已核对</text>
+        </view>
+    </view>
+
+    <!-- 说明 + 导出 -->
+    <view class="tip-card">
+        <view class="tip-icon">💡</view>
+        <view class="tip-text">识别不清或信息不全时请手动补充，系统不自动猜测数量、供应商或检测结果。记录仅保存在本机，建议定期导出备份。</view>
+    </view>
+    <view class="export-bar" bindtap="exportData">
+        <view class="export-icon">⇩</view>
+        <view class="export-text">
+            <text class="export-title">导出台账备份</text>
+            <text class="export-desc">生成 CSV 文件，可保存到微信或剪贴板</text>
+        </view>
+        <view class="export-arrow">›</view>
+    </view>
+
+    <!-- 列表 -->
+    <view class="record-list" wx:if="{{viewState === 'ready'}}">
+        <view class="record-card" wx:for="{{list}}" wx:key="id">
+            <view class="rc-top">
+                <view class="rc-title">{{item.title}}</view>
+                <view class="rc-status {{item.reportStatus === '已核对' ? 'done' : ''}}" data-id="{{item.id}}" data-current="{{item.reportStatus}}" bindtap="toggleStatus">{{item.reportStatus}}</view>
+            </view>
+            <view class="rc-grid">
+                <view class="rc-cell" wx:if="{{item.date}}">
+                    <text class="rc-key">日期</text>
+                    <text class="rc-val">{{item.date}}</text>
+                </view>
+                <view class="rc-cell" wx:if="{{item.source}}">
+                    <text class="rc-key">来源</text>
+                    <text class="rc-val">{{item.source}}</text>
+                </view>
+                <view class="rc-cell" wx:if="{{item.batchNo}}">
+                    <text class="rc-key">批次号</text>
+                    <text class="rc-val">{{item.batchNo}}</text>
+                </view>
+                <view class="rc-cell" wx:if="{{item.quantity}}">
+                    <text class="rc-key">数量</text>
+                    <text class="rc-val">{{item.quantity}}</text>
+                </view>
+            </view>
+            <view class="rc-note" wx:if="{{item.note}}">{{item.note}}</view>
+            <view class="rc-actions">
+                <text class="rc-action" data-id="{{item.id}}" bindtap="editItem">编辑</text>
+                <text class="rc-action danger" data-id="{{item.id}}" bindtap="removeItem">删除</text>
+            </view>
+        </view>
+    </view>
+
+    <view class="state-box" wx:elif="{{viewState === 'empty'}}">
+        <text class="state-icon">📒</text>
+        <text class="state-title">还没有台账记录</text>
+        <text class="state-desc">点右下角按钮，记下第一批油</text>
+    </view>
+
+    <view class="state-box" wx:elif="{{viewState === 'loading'}}">
+        <text class="state-icon">◌</text>
+        <text class="state-title">加载中</text>
+    </view>
+
+    <view class="state-box" wx:elif="{{viewState === 'error'}}">
+        <text class="state-icon">!</text>
+        <text class="state-title">加载失败</text>
+        <text class="state-desc">{{loadErrorMsg}}</text>
+        <button class="btn-primary" bindtap="onRetry">重新加载</button>
+    </view>
+
+    <!-- 新增按钮 -->
+    <view class="fab" bindtap="showAdd">＋</view>
+
+    <!-- 表单弹层 -->
+    <view class="mask" wx:if="{{showForm}}" bindtap="closeForm"></view>
+    <view class="sheet {{showForm ? 'show' : ''}}" wx:if="{{showForm}}">
+        <view class="sheet-head">
+            <text class="sheet-title">{{editingId ? '编辑记录' : '新增记录'}}</text>
+            <text class="sheet-close" bindtap="closeForm">×</text>
+        </view>
+
+        <view class="form-body">
+            <view class="form-item">
+                <text class="form-label">原料/批次名称 <text class="required">*</text></text>
+                <input class="form-input" placeholder="如：花生仁 / 压榨成品油" value="{{formData.title}}" data-field="title" bindinput="onFieldInput" />
+                <text class="field-error" wx:if="{{fieldErrors.title}}">{{fieldErrors.title}}</text>
+            </view>
+            <view class="form-item">
+                <text class="form-label">来源 / 供应商</text>
+                <input class="form-input" placeholder="从哪里来" value="{{formData.source}}" data-field="source" bindinput="onFieldInput" />
+                <text class="field-error" wx:if="{{fieldErrors.source}}">{{fieldErrors.source}}</text>
+            </view>
+            <view class="form-row">
+                <view class="form-item half">
+                    <text class="form-label">批次号</text>
+                    <input class="form-input" placeholder="如：20260408-01" value="{{formData.batchNo}}" data-field="batchNo" bindinput="onFieldInput" />
+                    <text class="field-error" wx:if="{{fieldErrors.batchNo}}">{{fieldErrors.batchNo}}</text>
+                </view>
+                <view class="form-item half">
+                    <text class="form-label">日期</text>
+                    <picker mode="date" value="{{formData.date}}" bindchange="onDateChange">
+                        <view class="form-input picker-view {{formData.date ? '' : 'picker-empty'}}">{{formData.date || '请选择日期'}}</view>
+                    </picker>
+                    <text class="field-error" wx:if="{{fieldErrors.date}}">{{fieldErrors.date}}</text>
+                </view>
+            </view>
+            <view class="form-item">
+                <text class="form-label">数量</text>
+                <view class="form-row qty-row">
+                    <view class="form-item half">
+                        <input class="form-input" type="digit" placeholder="如：200" value="{{formData.quantityValue}}" data-field="quantityValue" bindinput="onFieldInput" />
+                        <text class="field-error" wx:if="{{fieldErrors.quantityValue}}">{{fieldErrors.quantityValue}}</text>
+                    </view>
+                    <view class="form-item half">
+                        <picker mode="selector" range="{{unitOptions}}" value="{{formData.quantityUnitIndex}}" bindchange="onUnitChange">
+                            <view class="form-input picker-view">{{unitOptions[formData.quantityUnitIndex]}}</view>
+                        </picker>
+                    </view>
+                </view>
+            </view>
+            <view class="form-item">
+                <text class="form-label">检验资料状态</text>
+                <view class="status-options">
+                    <view class="status-opt {{formData.reportStatus === '待上传' ? 'on' : ''}}" data-status="待上传" bindtap="onStatusChange">待上传</view>
+                    <view class="status-opt {{formData.reportStatus === '已上传待核对' ? 'on' : ''}}" data-status="已上传待核对" bindtap="onStatusChange">已上传</view>
+                    <view class="status-opt {{formData.reportStatus === '已核对' ? 'on' : ''}}" data-status="已核对" bindtap="onStatusChange">已核对</view>
+                </view>
+            </view>
+            <view class="form-item">
+                <text class="form-label">备注</text>
+                <textarea class="form-textarea" placeholder="其他需要记录的信息" value="{{formData.note}}" data-field="note" bindinput="onFieldInput" maxlength="200" />
+                <text class="field-error" wx:if="{{fieldErrors.note}}">{{fieldErrors.note}}</text>
+            </view>
+            <view class="error-msg" wx:if="{{errorMsg}}">{{errorMsg}}</view>
+        </view>
+
+        <view class="sheet-footer">
+            <button class="btn-ghost cancel-btn" bindtap="closeForm" disabled="{{submitting}}">取消</button>
+            <button class="btn-primary save-btn" bindtap="save" disabled="{{submitting}}">{{submitting ? '保存中…' : '保存记录'}}</button>
+        </view>
+    </view>
+</view>
